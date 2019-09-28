@@ -1,23 +1,23 @@
 ### How To
 Generating component set
 ```java
-@ent.ComponentSet
+@ComponentSet
 interface Components {
 
     void Transform(
         float x, 
         float y, 
         float rotation, 
-        @ent.Default("1")
+        @Default("1")
         float scaleX,
-        @ent.Default("1")
+        @Default("1")
         float scaleY
     );
     
     void Image(String path);
 
     void AwtImage(
-    	@ent.Internal
+    	@Internal
         String path, // cache key
         java.awt.Image image
     );
@@ -26,7 +26,7 @@ interface Components {
 ---
 Creating an entity
 ```java
-ent.Entity entity = world.createEntity();
+Entity entity = world.createEntity();
 ```
 ---
 Disposing an entity
@@ -62,7 +62,7 @@ boolean hasImageAndImageRenderer = entity.has(imageAndImageRenderer);
 ---
 Creating a view
 ```java
-private static final ent.View view = world.createView(Transform.TYPE);
+private static final View view = world.createView(Transform.TYPE);
 ```
 ---
 Disposing all entities within a view
@@ -72,13 +72,13 @@ view.disposeEntities();
 ---
 Defining a system
 ```java
-@ent.Input(Image.class)
-@ent.Output(AwtImage.class)
-public final class ImageToAwtImage extends ent.SystemA<Image> {
+@Input(Image.class)
+@Output(AwtImage.class)
+public final class ImageToAwtImage extends SystemA<Image> {
 
     private final ImageCache cache;
 
-    public ImageToAwtImage(ent.World world, ImageCache cache) {
+    public ImageToAwtImage(World world, ImageCache cache) {
         super(world);
         this.cache = cache;
     }
