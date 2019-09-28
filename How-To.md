@@ -24,6 +24,37 @@ interface Components {
 }
 ```
 ---
+Defining a system
+```java
+@Input(Image.class)
+@Output(AwtImage.class)
+public final class ImageToAwtImage extends SystemA<Image> {
+
+    private final ImageCache cache;
+
+    public ImageToAwtImage(World world, ImageCache cache) {
+        super(world);
+        this.cache = cache;
+    }
+
+    @Override
+    public void update(Image a, Entity entity, long delta) {
+        if (entity.has(AwtImage.TYPE)) {
+            AwtImage awtImage = entity.get(AwtImage.TYPE);
+            if (!awtImage.path.equals(a.path)) {
+                awtImage.image = cache.get(a.path);
+            }
+        } else {
+            AwtImage awtImage = entity.createComponent(AwtImage.TYPE);
+            awtImage.path = a.path;
+            awtImage.image = cache.get(a.path);
+        }
+    }
+}
+
+world.define(new ImageToAwtImage(world, imageCache));
+```
+---
 Creating an entity
 ```java
 Entity entity = world.createEntity();
@@ -68,35 +99,4 @@ private static final View view = world.createView(Transform.TYPE);
 Disposing all entities within a view
 ```java
 view.disposeEntities();
-```
----
-Defining a system
-```java
-@Input(Image.class)
-@Output(AwtImage.class)
-public final class ImageToAwtImage extends SystemA<Image> {
-
-    private final ImageCache cache;
-
-    public ImageToAwtImage(World world, ImageCache cache) {
-        super(world);
-        this.cache = cache;
-    }
-
-    @Override
-    public void update(Image a, Entity entity, long delta) {
-        if (entity.has(AwtImage.TYPE)) {
-            AwtImage awtImage = entity.get(AwtImage.TYPE);
-            if (!awtImage.path.equals(a.path)) {
-                awtImage.image = cache.get(a.path);
-            }
-        } else {
-            AwtImage awtImage = entity.createComponent(AwtImage.TYPE);
-            awtImage.path = a.path;
-            awtImage.image = cache.get(a.path);
-        }
-    }
-}
-
-world.define(new ImageToAwtImage(world, imageCache));
 ```
